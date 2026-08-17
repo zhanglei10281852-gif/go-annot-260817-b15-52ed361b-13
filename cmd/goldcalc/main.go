@@ -255,7 +255,7 @@ func runSimulation(cfg *config.Config, c *cache.Cache, currentPrice float64, s s
 			to = params.Paths
 		}
 
-		batchKey := cache.Key("sim", params.CurrentPrice, params.Drift, params.Volatility, params.Days, params.Paths, from, to)
+		batchKey := cache.Key("sim", params, from, to)
 
 		var batch []float64
 		if c != nil && c.Exists("sim", batchKey) {
